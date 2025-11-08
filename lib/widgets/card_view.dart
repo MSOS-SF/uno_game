@@ -1,0 +1,8 @@
+import 'package:flutter/material.dart'; import '../game/uno_card.dart';
+String assetNameFor(UnoCard card){ String color(UnoColor c){ switch(c){ case UnoColor.red:return 'red'; case UnoColor.yellow:return 'yellow'; case UnoColor.green:return 'green'; case UnoColor.blue:return 'blue'; case UnoColor.wild:return 'wild'; } }
+  switch(card.rank){ case UnoRank.zero: case UnoRank.one: case UnoRank.two: case UnoRank.three: case UnoRank.four: case UnoRank.five: case UnoRank.six: case UnoRank.seven: case UnoRank.eight: case UnoRank.nine: final n=card.rank.index; return '${color(card.color)}_${n}.png';
+    case UnoRank.skip:return '${color(card.color)}_skip.png'; case UnoRank.reverse:return '${color(card.color)}_reverse.png'; case UnoRank.drawTwo:return '${color(card.color)}_draw_two.png'; case UnoRank.wild:return 'wild_card.png'; case UnoRank.wildDraw4:return 'wild_draw_four.png'; } }
+class CardView extends StatelessWidget{ final UnoCard card; final VoidCallback? onTap; const CardView({super.key, required this.card, this.onTap});
+  @override Widget build(BuildContext c){ final name=assetNameFor(card); return GestureDetector(onTap:onTap, child: Container(width:70,height:110,margin:const EdgeInsets.symmetric(horizontal:4),
+    decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.white, width: 3)), clipBehavior: Clip.antiAlias,
+    child: Image.asset('assets/cards/'+name, fit: BoxFit.cover, errorBuilder: (_, __, ___)=>Container(color: Colors.black26, alignment: Alignment.center, child: Text(name, style: const TextStyle(color:Colors.white, fontSize:10))))); } }

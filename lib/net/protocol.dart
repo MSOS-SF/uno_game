@@ -1,0 +1,1 @@
+class MsgType { static const hello='hello'; static const start='start'; static const state='state'; static const play='play'; static const draw='draw'; static const uno='uno'; }
