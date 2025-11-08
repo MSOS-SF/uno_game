@@ -1,0 +1,36 @@
+name: Build Android APK (Debug)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Flutter pub get
+        run: flutter pub get
+
+      # Ensures android/ and other platform folders exist if missing
+      - name: Flutter create (ensure platforms)
+        run: flutter create .
+
+      # Build a debug APK (signed with debug keystore; easy to install)
+      - name: Build debug APK
+        run: flutter build apk --debug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UNO-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
